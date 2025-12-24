@@ -36,19 +36,16 @@ coordinates::CartesianCoordinate RotateEquatorialPosition(coordinates::Cartesian
 }
 
 coordinates::SphericalCoordinate EquatorialCartesianEarthToSolarSpherical(coordinates::CartesianCoordinate pos, double& alpha) {
-  // Earth position w.r.t Sun
-  coordinates::CartesianCoordinate earth_position{pos.x * -1, pos.y * -1,
-                                     pos.z * -1};
-  
-  auto [rot_x, rot_y, rot_z] = RotateEquatorialPosition(earth_position);
+  // Earth position w.r.t Sun  
+  auto [rot_x, rot_y, rot_z] = RotateEquatorialPosition(pos);
 
   // Find alpha so that the rotation R_z(alpha) vanish the y coordinate
   alpha = std::atan2(-rot_y, rot_x);
-  earth_position.x = rot_x * std::cos(alpha) - rot_y * std::sin(alpha);
-  earth_position.y = rot_x * std::sin(alpha) + rot_y * std::cos(alpha);
-  earth_position.z = rot_z;
+  pos.x = rot_x * std::cos(alpha) - rot_y * std::sin(alpha);
+  pos.y = rot_x * std::sin(alpha) + rot_y * std::cos(alpha);
+  pos.z = rot_z;
 
-  return conversions::CartesianToSpherical(earth_position);
+  return conversions::CartesianToSpherical(pos);
 }
 
 coordinates::SphericalCoordinate EquatorialCartesianStereoAEarthToSolarSpherical(coordinates::CartesianCoordinate pos, double alpha) {

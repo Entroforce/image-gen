@@ -35,7 +35,7 @@ const Settings &ParseSettings(const std::string &path) {
 
   auto settings = std::make_shared<Settings>();
   settings->font = reader.Get("service", "font", "pt sans");
-  settings->sun_positions_path = reader.Get("service", "sun_positions_path", "");
+  settings->earth_path = reader.Get("service", "earth_path", "");
   settings->stereo_a_path = reader.Get("service", "stereo_a_path", "");
   settings->image_width = reader.GetUnsigned("service", "image_width", 1360);
   settings->image_height = reader.GetUnsigned("service", "image_height", 1000);

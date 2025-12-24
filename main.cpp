@@ -91,8 +91,11 @@ int main(int argc, char *argv[]) {
 
   auto dbl_filenames = GetTimeSortedDblFilenames(dbl_files_path);
 
-  auto earth_ephemeris = utils::ephemeris::Ephemeris::ReadEarthFromFile(settings.sun_positions_path);
-  auto stereo_a_ephemeris = utils::ephemeris::Ephemeris::ReadStereoAFromFile(settings.stereo_a_path);
+  std::cout << "Reading Earth orbit from " << settings.earth_path << "..." << std::endl;
+  auto earth_ephemeris = utils::ephemeris::Ephemeris::ReadEphFromFile(settings.earth_path);
+
+  std::cout << "Reading Stereo-A orbit from " << settings.stereo_a_path << "..." << std::endl;
+  auto stereo_a_ephemeris = utils::ephemeris::Ephemeris::ReadEphFromFile(settings.stereo_a_path);
 
   auto files_by_thread = dbl_filenames.size() / settings.cores;
   std::cout << "files_by_thread: " << files_by_thread << std::endl;

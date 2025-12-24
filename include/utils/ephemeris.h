@@ -18,8 +18,7 @@ struct Ephemeris {
   std::vector<EphemerisRow> rows;
 
   coordinates::CartesianCoordinate get(const utils::Date& date) const;
-  static Ephemeris ReadStereoAFromFile(const std::string& path);
-  static Ephemeris ReadEarthFromFile(const std::string& path);
+  static Ephemeris ReadEphFromFile(const std::string& path);
 };
 
 } 

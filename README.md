@@ -17,7 +17,7 @@ mkdir -p build && cd build && cmake .. && make
 ## Run
 
 ```
-/path/to/image-gen [settings] [input dir] [output dir] [date] [time]
+/path/to/image-gen [settings] [input dir] [output dir] [date] [time] [language]
 ```
 
 where
@@ -27,6 +27,8 @@ where
 - `[output dir]` is the path to the directory where PNG files will be stored
 - `[date]` is the date of the first frame (YYYY-MM-DD)
 - `[time]` is the time of the first frame (HH:MM:SS)
+- `[language]` (optional) specifies the language used in the generated charts and can be set to *ru* (Russian) or *en* (English), defaulting to Russian.
+
 
 ## Copyright
 

@@ -31,10 +31,8 @@ coordinates::CartesianCoordinate Ephemeris::get(const utils::Date& date) const {
     return get_coordinate_by_jd(rows, jdd);
 }
 
-Ephemeris Ephemeris::ReadStereoAFromFile(const std::string& path) {
-    Ephemeris stereo_a;
-
-    std::cout << "Reading Stereo A orbit from " << path << "..." << std::endl;
+Ephemeris Ephemeris::ReadEphFromFile(const std::string& path) {
+    Ephemeris eph;
     
     std::ifstream file{path};
     EphemerisRow row;
@@ -43,36 +41,10 @@ Ephemeris Ephemeris::ReadStereoAFromFile(const std::string& path) {
     while (!file.eof())
     {
         file >> row.jd >> skip >> skip >> row.coordinate.x >> row.coordinate.y >> row.coordinate.z;
-        stereo_a.rows.push_back(row);
+        eph.rows.push_back(row);
     }
 
-    return stereo_a;
-}
-
-Ephemeris Ephemeris::ReadEarthFromFile(const std::string& path) {
-    Ephemeris earth_ephemeris;
-    
-    std::cout << "Reading Earth orbit from " << path << "..." << std::endl;
-
-    std::ifstream file{path};
-    EphemerisRow row;
-
-    while (!file.eof())
-    {
-        int year, month, day, hour, minute; float second;
-        coordinates::CartesianCoordinate coordinate;
-
-        file >> year >> month >> day >> hour >> minute >> second
-                >> row.coordinate.x >> row.coordinate.y >> row.coordinate.z;
-
-        int jd = utils::gregorian_calendar_to_jd(year, month, day);
-        double jdd = jd + (hour / 24.) + (minute / 24. / 60.) + (second / 86400) - 0.5;
-        row.jd = jdd;
-
-        earth_ephemeris.rows.push_back(row);
-    }
-
-    return earth_ephemeris;
+    return eph;
 }
 
 }

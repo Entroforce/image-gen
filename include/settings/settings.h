@@ -19,7 +19,7 @@ public:
   static const Settings &GetSettings();
 
   std::string font;
-  std::string sun_positions_path;
+  std::string earth_path;
   std::string stereo_a_path;
   std::size_t image_width;
   std::size_t image_height;
